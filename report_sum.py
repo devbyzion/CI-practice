@@ -49,12 +49,13 @@ def summarize_test_report(report_path):
     return summary
 
 
-def format_markdown(summary):
+def format_markdown(summary, coverage):
     mark = []
     passed = summary['total_tests'] - summary['total_failures'] - summary['total_skipped'] - summary['total_errors']
     mark.append("## Test Report")
     mark.append("")
     mark.append(f"{passed} passed, {summary['total_failures']} failed, {summary['total_skipped']} skipped — {summary['total_time']}s")
+    mark.append(f"Coverage: {coverage}%")
 
     mark.append("")
     mark.append("| Test | Result | Time (s) |")
@@ -66,9 +67,16 @@ def format_markdown(summary):
     return "\n".join(mark)
 
 
-result = summarize_test_report('report.xml')
+def get_coverage(coverage_path):
+    tree = ET.parse(coverage_path)
+    root = tree.getroot()
+    coverage = root.attrib['line-rate']
 
-md = format_markdown(result)
+    return round(float(coverage) * 100, 1)
+
+result = summarize_test_report('report.xml')
+coverage = get_coverage('coverage.xml')
+md = format_markdown(result, coverage)
 
 summary_path = os.environ.get('GITHUB_STEP_SUMMARY')
 
