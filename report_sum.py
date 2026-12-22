@@ -18,6 +18,7 @@ def summarize_test_report(report_path):
 
     tests = []
 
+
     for test in testcases:
         test_name = test.attrib['name']
         test_time = float(test.attrib['time'])
@@ -47,6 +48,7 @@ def summarize_test_report(report_path):
         'tests': tests
     }
 
+
     return summary
 
 
@@ -60,6 +62,7 @@ def format_markdown(summary):
     mark.append(f"**Total Time:** {summary['total_time']}")
     mark.append(f"**Timestamp:** {summary['total_timestamp']}")
 
+
     for test in summary['tests']:
         mark.append(f"**Test Name:** {test['name']}")
         mark.append(f"**Test Time:** {test['time']}")
@@ -72,6 +75,7 @@ result = summarize_test_report('report.xml')
 md = format_markdown(result)
 
 summary_path = os.environ.get('GITHUB_STEP_SUMMARY')
+
 
 if summary_path:
     with open(summary_path, 'a') as f:
