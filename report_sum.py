@@ -18,7 +18,6 @@ def summarize_test_report(report_path):
 
     tests = []
 
-
     for test in testcases:
         test_name = test.attrib['name']
         test_time = float(test.attrib['time'])
@@ -48,7 +47,6 @@ def summarize_test_report(report_path):
         'tests': tests
     }
 
-
     return summary
 
 
@@ -62,13 +60,13 @@ def format_markdown(summary):
     mark.append(f"**Total Time:** {summary['total_time']}")
     mark.append(f"**Timestamp:** {summary['total_timestamp']}")
 
-
     for test in summary['tests']:
         mark.append(f"**Test Name:** {test['name']}")
         mark.append(f"**Test Time:** {test['time']}")
         mark.append(f"**Test Classname:** {test['classname']}")
         mark.append(f"**Test Result:** {test['result']}")
     return "\n".join(mark)
+
 
 result = summarize_test_report('report.xml')
 
