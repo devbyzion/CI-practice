@@ -70,7 +70,9 @@ def format_markdown(summary):
 result = summarize_test_report('report.xml')
 
 md = format_markdown(result)
+
 summary_path = os.environ.get('GITHUB_STEP_SUMMARY')
+
 if summary_path:
     with open(summary_path, 'a') as f:
         f.write(md + "\n")
