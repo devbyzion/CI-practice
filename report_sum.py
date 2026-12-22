@@ -74,6 +74,7 @@ def get_coverage(coverage_path):
 
     return round(float(coverage) * 100, 1)
 
+
 result = summarize_test_report('report.xml')
 coverage = get_coverage('coverage.xml')
 md = format_markdown(result, coverage)
