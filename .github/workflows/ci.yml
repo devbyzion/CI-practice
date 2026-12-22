@@ -44,6 +44,9 @@ jobs:
           name: test-report-${{ matrix.python-version }}
           path: report.xml
 
+      - run: python report_sum.py
+        if: always()
+
   deploy:
     runs-on: ubuntu-latest
     needs: [test, lint]
