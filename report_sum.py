@@ -35,7 +35,6 @@ def summarize_test_report(report_path):
             'result': test_result
         })
 
-
     summary = {
         'name': name,
         'total_errors': total_errors,
