@@ -51,19 +51,18 @@ def summarize_test_report(report_path):
 
 def format_markdown(summary):
     mark = []
-    mark.append(f"**Name:** {summary['name']}")
-    mark.append(f"**Passed:** {summary['total_tests']}")
-    mark.append(f"**Total Errors:** {summary['total_errors']}")
-    mark.append(f"**Total Failures:** {summary['total_failures']}")
-    mark.append(f"**Total Skipped:** {summary['total_skipped']}")
-    mark.append(f"**Total Time:** {summary['total_time']}")
-    mark.append(f"**Timestamp:** {summary['total_timestamp']}")
+    passed = summary['total_tests'] - summary['total_failures'] - summary['total_skipped'] - summary['total_errors']
+    mark.append("## Test Report")
+    mark.append("")
+    mark.append(f"{passed} passed, {summary['total_failures']} failed, {summary['total_skipped']} skipped — {summary['total_time']}s")
+
+    mark.append("")
+    mark.append("| Test | Result | Time (s) |")
+    mark.append("| ---- | ------ | -------- |")
 
     for test in summary['tests']:
-        mark.append(f"**Test Name:** {test['name']}")
-        mark.append(f"**Test Time:** {test['time']}")
-        mark.append(f"**Test Classname:** {test['classname']}")
-        mark.append(f"**Test Result:** {test['result']}")
+        mark.append(f"| {test['name']} | {test['result']} | {test['time']} |")
+
     return "\n".join(mark)
 
 
