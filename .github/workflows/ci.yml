@@ -61,10 +61,14 @@ jobs:
       - run: python report_sum.py
         if: always()
 
+      - run: pytest --junitxml=report.xml
+      - run: pytest --cov=calc --junitxml=report.xml
+      - run: pytest --cov=calc --cov-report=xml --junitxml=report.xml
+
   deploy:
     runs-on: ubuntu-latest
     needs: [test, lint]
     if: github.ref == 'refs/heads/main'
-    
+
     steps:
       - run: echo "It worked"
