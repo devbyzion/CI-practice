@@ -51,12 +51,11 @@ def summarize_test_report(report_path):
 
 def format_markdown(summary):
     mark = []
-
     passed = summary['total_tests'] - summary['total_failures'] - summary['total_skipped'] - summary['total_errors']
     mark.append("## Test Report")
     mark.append("")
     mark.append(f"{passed} passed, {summary['total_failures']} failed, {summary['total_skipped']} skipped — {summary['total_time']}s")
-
+    
     mark.append("")
     mark.append("| Test | Result | Time (s) |")
     mark.append("| ---- | ------ | -------- |")
