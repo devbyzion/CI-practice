@@ -7,6 +7,10 @@ on:
     schedule:
       - cron: '0 6 * * 1 ' # Runs every Monday at 6:00 AM UTC/ 8AM SAST
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref}}
+  cancel-in-progress: true
+  
 jobs:
   lint:
     runs-on: ubuntu-latest
