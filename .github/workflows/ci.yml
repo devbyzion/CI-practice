@@ -37,9 +37,10 @@ jobs:
         run: black --check .
 
   test:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       matrix:
+        os: [ubuntu-latest, windows-latest]
         python-version: ['3.10', '3.11', '3.12']
 
     steps:
@@ -64,7 +65,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: test-report-${{ matrix.python-version }}
+          name: test-report-${{ matrix.os}}-${{ matrix.python-version }}
           path: report.xml
 
       - run: python report_sum.py
@@ -75,7 +76,7 @@ jobs:
       - run: pytest --cov=calc --cov-report=xml --junitxml=report.xml
 
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     needs: [test, lint]
     if: github.ref == 'refs/heads/main'
 
