@@ -3,4 +3,4 @@ flake8
 pytest-cov
 mypy
 black
-pip-auditpython
+pip-audit
