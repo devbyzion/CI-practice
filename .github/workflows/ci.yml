@@ -28,6 +28,9 @@ jobs:
       - name: Lint
         run: flake8 .
 
+      - name: Type check
+        run: mypy calc.py
+
   test:
     runs-on: ubuntu-latest
     strategy:
