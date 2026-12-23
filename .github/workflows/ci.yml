@@ -31,6 +31,9 @@ jobs:
       - name: Type check
         run: mypy calc.py
 
+      - name: Format check
+        run: black --check .
+
   test:
     runs-on: ubuntu-latest
     strategy:
