@@ -36,6 +36,9 @@ jobs:
       - name: Format check
         run: black --check .
 
+      - name: Security audit
+        run: pip-audit
+
   test:
     runs-on: ${{ matrix.os }}
     strategy:
