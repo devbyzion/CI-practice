@@ -43,6 +43,11 @@ jobs:
       - name: Security audit
         run: pip-audit
 
+      - name: Use secret
+        env:
+          GREETING: ${{ secrets.GREETING }}
+        run: echo "The secret is $GREETING"
+
   test:
     runs-on: ${{ matrix.os }}
     strategy:
