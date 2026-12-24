@@ -22,13 +22,13 @@ jobs:
           python-version: '3.12'
 
       - name: Lint
-        run: flake8 .
+        run: ruff check .
+      
+      - name: Format check
+        run: ruff format --check .
 
       - name: Type check
         run: mypy calc.py
-
-      - name: Format check
-        run: black --check .
 
       - name: Security audit
         run: pip-audit

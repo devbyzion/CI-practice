@@ -1,5 +1,6 @@
-from calc import add, subtract, multiplication, division
 import pytest
+
+from calc import add, division, multiplication, subtract
 
 
 def test_add():
