@@ -17,20 +17,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - uses: ./.github/actions/setup
         with:
           python-version: '3.12'
 
-      - uses: actions/cache@v4
-        with:
-          path: ~/.cache/pip
-          key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}
-          restore-keys: |
-            ${{ runner.os }}-pip-
-
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-        
       - name: Lint
         run: flake8 .
 
@@ -46,7 +36,7 @@ jobs:
       - name: Use secret
         env:
           GREETING: ${{ secrets.GREETING }}
-        run: echo "The secret is $GREETING"
+        run: echo "The secret greeting is $GREETING"
 
   test:
     runs-on: ${{ matrix.os }}
@@ -58,22 +48,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - uses: ./.github/actions/setup
         with:
           python-version: ${{ matrix.python-version }}
 
-      - uses: actions/cache@v4
-        with:
-          path: ~/.cache/pip
-          key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}
-          restore-keys: |
-            ${{ runner.os }}-pip-
-
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-
       - name: Test
-        run: pytest --junitxml=report.xml
+        run: pytest --cov=calc --cov-report=xml --junitxml=report.xml
 
       - uses: actions/upload-artifact@v4
         with:
@@ -82,10 +62,6 @@ jobs:
 
       - run: python report_sum.py
         if: always()
-
-      - run: pytest --junitxml=report.xml
-      - run: pytest --cov=calc --junitxml=report.xml
-      - run: pytest --cov=calc --cov-report=xml --junitxml=report.xml
 
   deploy:
     runs-on: ubuntu-latest
