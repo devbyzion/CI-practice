@@ -20,7 +20,7 @@ flowchart LR
 
 | Job | What it does |
 | --- | --- |
-| **Lint** | Checks style (flake8), types (mypy) and formatting (black), and scans dependencies for known security issues (pip-audit) |
+| **Lint** | Checks style and formatting (Ruff) and types (mypy), and scans dependencies for known security issues (pip-audit) |
 | **Test** | Runs the tests on Ubuntu and Windows with Python 3.10, 3.11 and 3.12, so 6 combinations |
 | **Deploy** | Runs only on `main`, and only if lint and test both pass. It's a placeholder for now and prints a message |
 
@@ -35,6 +35,7 @@ It runs on every push and pull request, every Monday at 08:00 SAST, and on deman
 
 ## Decisions I made
 
+- **Ruff instead of flake8 and black.** One tool now handles both style checks and formatting.
 - **No macOS runners.** I tried them, but they took too long for a project this size.
 - **One shared setup action.** Lint and test were repeating the same steps, so I moved them into one place.
 - **Changes go through pull requests.** Each new feature gets its own branch, and the pipeline checks it before I merge.
@@ -59,9 +60,9 @@ python report_sum.py
 Run the same checks as the lint job:
 
 ```bash
-flake8 .
+ruff check .
+ruff format --check .
 mypy calc.py
-black --check .
 pip-audit
 ```
 
