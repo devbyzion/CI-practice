@@ -36,6 +36,7 @@ jobs:
       - name: Use secret
         env:
           GREETING: ${{ secrets.GREETING }}
+        run: echo "The secret greeting is $GREETING"
 
   test:
     runs-on: ${{ matrix.os }}
