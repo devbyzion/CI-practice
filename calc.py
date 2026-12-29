@@ -13,7 +13,7 @@ def multiply(a: int, b: int) -> int:
     return a * b
 
 
-def divide(a: int, b: int) -> float:
+def divide(a: int, b: int) -> int:
     """Returns the quotient of two numbers."""
     if b == 0:
         raise ValueError("Cannot divide by zero.")
@@ -23,7 +23,7 @@ def divide(a: int, b: int) -> float:
 if __name__ == "__main__":
     while True:
         try:
-            num = float(input("Enter First Number: "))
+            num = int(input("Enter First Number: "))
         except ValueError:
             print("Invalid Input")
             continue
@@ -34,7 +34,7 @@ if __name__ == "__main__":
             continue
 
         try:
-            num2 = float(input("Enter Second Number: "))
+            num2 = int(input("Enter Second Number: "))
         except ValueError:
             print("Invalid Input")
             continue
