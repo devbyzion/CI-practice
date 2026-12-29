@@ -40,7 +40,7 @@ if __name__ == "__main__":
             continue
 
         if operation == "+":
-            answer = add(num, num2)
+            answer: float = add(num, num2)
 
         elif operation == "-":
             answer = subtract(num, num2)
@@ -52,7 +52,7 @@ if __name__ == "__main__":
             if num2 == 0:
                 print("Can not divide by Zero")
                 continue
-            answer: float = divide(num, num2)
+            answer = divide(num, num2)
 
-            print("Answer: ", answer)
+        print("Answer: ", answer)
         break
