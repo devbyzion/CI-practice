@@ -52,7 +52,7 @@ if __name__ == "__main__":
             if num2 == 0:
                 print("Can not divide by Zero")
                 continue
-            answer = divide(num, num2)
+            answer: float = divide(num, num2)
 
             print("Answer: ", answer)
         break
