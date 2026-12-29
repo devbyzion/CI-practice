@@ -1,6 +1,6 @@
 import pytest
 
-from calc import add, division, multiplication, subtract
+from calc import add, divide, multiply, subtract
 
 
 def test_add():
@@ -11,14 +11,14 @@ def test_subtract():
     assert subtract(5, 3) == 2
 
 
-def test_multiplication():
-    assert multiplication(2, 3) == 6
+def test_multiply():
+    assert multiply(2, 3) == 6
 
 
-def test_division():
-    assert division(6, 3) == 2
+def test_divide():
+    assert divide(6, 3) == 2
 
 
 def test_division_by_zero():
     with pytest.raises(ValueError):
-        division(6, 0)
+        divide(6, 0)
