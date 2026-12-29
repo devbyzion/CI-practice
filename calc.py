@@ -19,39 +19,40 @@ def divide(a: int, b: int) -> float:
         raise ValueError("Cannot divide by zero.")
     return a / b
 
-while True:
 
-    try:
-        num = int(input("Enter First Number: "))
-    except ValueError:
-        print("Invalid Input")
-        continue
-
-    operation = input("Please enter operation: ")
-    if operation not in ["+", "-", "*", "/"]:
-        print("Invalid Input")
-        continue
-
-    try:
-        num2 = int(input("Enter Second Number: "))
-    except ValueError:
-        print("Invalid Input")
-        continue
-
-    if operation == "+":
-        answer = add (num, num2)
-
-    elif operation == "-":
-        answer = subtract (num, num2)
-
-    elif operation == "*":
-        answer = multiply (num, num2)
-
-    else:
-        if num2 == 0:
-            print("Can not divide by Zero")
+if __name__ == "__main__":
+    while True:
+        try:
+            num = int(input("Enter First Number: "))
+        except ValueError:
+            print("Invalid Input")
             continue
-        answer = divide (num, num2)
 
-    print("Answer: ", answer)
-    break
+        operation = input("Please enter operation: ")
+        if operation not in ["+", "-", "*", "/"]:
+            print("Invalid Input")
+            continue
+
+        try:
+            num2 = int(input("Enter Second Number: "))
+        except ValueError:
+            print("Invalid Input")
+            continue
+
+        if operation == "+":
+            answer = add(num, num2)
+
+        elif operation == "-":
+            answer = subtract(num, num2)
+
+        elif operation == "*":
+            answer = multiply(num, num2)
+
+        else:
+            if num2 == 0:
+                print("Can not divide by Zero")
+                continue
+            answer = divide(num, num2)
+
+            print("Answer: ", answer)
+        break
