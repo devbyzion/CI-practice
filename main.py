@@ -1,6 +1,6 @@
-from fastapi import FastAPI, HTTPException 
-from calc import add, divide, multiply, subtract
+from fastapi import FastAPI, HTTPException
 
+from calc import add, divide, multiply, subtract
 
 calc_app = FastAPI()
 
