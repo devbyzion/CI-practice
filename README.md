@@ -1,19 +1,32 @@
 # CI-practice
 
+[![CI](https://github.com/devbyzion/CI-practice/actions/workflows/ci.yml/badge.svg)](https://github.com/devbyzion/CI-practice/actions/workflows/ci.yml)
+
 A hands-on project for learning CI/CD (automatically checking, testing, building and releasing code) with GitHub Actions.
 
 The app is a small four-function Python calculator that runs in the terminal. The pipeline around it is the real project.
 
 ## How the pipeline works
 
-The main workflow (`ci.yml`) runs four jobs:
+The main workflow (`ci.yml`) runs four jobs. Lint and test run first; once both pass, Docker builds the image, and Deploy runs too if the push is on `main`.
+
+```mermaid
+flowchart LR
+    A[Push or pull request] --> B[Lint]
+    A --> C[Test]
+    B --> D{Lint and test passed?}
+    C --> D
+    D -->|No| F[Stop]
+    D -->|Yes| G[Docker: build and push image]
+    D -->|Yes, on main| E[Deploy]
+```
 
 | Job | What it does |
 | --- | --- |
-| Lint | Checks style and formatting (Ruff) and types (mypy), and scans dependencies for known security issues (pip-audit) |
-| Test | Runs the tests on Ubuntu and Windows with Python 3.10, 3.11 and 3.12, so 6 combinations |
-| Deploy | Runs only on `main`, and only if lint and test both pass. It's a placeholder for now and prints a confirmation |
-| Docker | Builds the app into a container image and pushes it to GitHub's Container Registry (GHCR). Runs only after lint and test pass |
+| **Lint** | Checks style and formatting (Ruff) and types (mypy), and scans dependencies for known security issues (pip-audit) |
+| **Test** | Runs the tests on Ubuntu and Windows with Python 3.10, 3.11 and 3.12, so 6 combinations |
+| **Deploy** | Runs only on `main`, and only if lint and test both pass. It's a placeholder for now and prints a confirmation |
+| **Docker** | Builds the app into a container image and pushes it to GitHub's Container Registry (GHCR). Runs only after lint and test pass |
 
 It runs on every push and pull request, every Monday at 08:00 SAST, and on demand.
 
