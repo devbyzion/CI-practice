@@ -4,9 +4,11 @@ from calc import add, divide, multiply, subtract
 
 calc_app = FastAPI()
 
+
 @calc_app.get("/add")
 def add_t(a: int, b: int):
     return {"adding": add(a, b)}
+
 
 @calc_app.get("/divide")
 def divide_t(a: float, b: float):
